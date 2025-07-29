@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}My Tasks{% endblock %}
+{% block content %}
+<h1>My Tasks</h1>
+<div class="mb-3">
+  <a href="{{ url_for('home', sort='due_date') }}" class="btn btn-outline-primary btn-sm {% if sort == 'due_date' %}active{% endif %}">Sort by Due Date</a>
+  <a href="{{ url_for('home', sort='status') }}" class="btn btn-outline-primary btn-sm {% if sort == 'status' %}active{% endif %}">Sort by Status</a>
+</div>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Description</th>
+      <th>Due Date</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for task in tasks %}
+    <tr>
+      <td>{{ task.title }}</td>
+      <td>{{ task.description }}</td>
+      <td>{{ task.due_date.strftime('%Y-%m-%d') }}</td>
+      <td>
+        {% if task.status == 'completed' %}
+          <span class="badge bg-success">Completed</span>
+        {% else %}
+          <span class="badge bg-warning text-dark">Pending</span>
+        {% endif %}
+      </td>
+      <td>
+        <a href="{{ url_for('edit_task', task_id=task.id) }}" class="btn btn-sm btn-primary">Edit</a>
+        <form action="{{ url_for('delete_task', task_id=task.id) }}" method="POST" style="display:inline;">
+          <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Delete this task?');">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5">No tasks yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

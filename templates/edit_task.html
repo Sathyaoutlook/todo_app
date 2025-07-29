@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Edit Task{% endblock %}
+{% block content %}
+<h2>Edit Task</h2>
+<form method="POST" id="taskForm">
+    {{ form.hidden_tag() }}
+    <div class="mb-3">{{ form.title.label }} {{ form.title(class_='form-control', required=True) }}</div>
+    <div class="mb-3">{{ form.description.label }} {{ form.description(class_='form-control') }}</div>
+    <div class="mb-3">{{ form.due_date.label }} {{ form.due_date(class_='form-control', required=True) }}</div>
+    <div class="mb-3">{{ form.status.label }} {{ form.status(class_='form-select') }}</div>
+    <div>{{ form.submit(class_='btn btn-success') }}</div>
+</form>
+{% endblock %}
+{% block scripts %}
+<script>
+document.getElementById('taskForm').addEventListener('submit', function(e) {
+    var title = document.getElementsByName('title')[0].value;
+    var due = document.getElementsByName('due_date')[0].value;
+    if (!title || !due) {
+        alert('Title and Due Date are required!');
+        e.preventDefault();
+    }
+});
+</script>
+{% endblock %}
